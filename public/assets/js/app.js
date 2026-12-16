@@ -238,10 +238,38 @@ document.addEventListener('DOMContentLoaded', () => {
     btn.addEventListener('click', async () => {
       try {
         await navigator.clipboard.writeText(window.location.href);
-        showToast('Tautan produk berhasil disalin!');
+        showToast('Tautan berhasil disalin!');
       } catch {
         window.prompt('Salin tautan:', window.location.href);
       }
     });
   });
+
+  // Table of Contents active highlight on scroll
+  const tocLinks = document.querySelectorAll('.sk-toc-list a[href^="#"]');
+  if (tocLinks.length > 0 && 'IntersectionObserver' in window) {
+    const sections = Array.from(tocLinks)
+      .map((link) => {
+        const id = link.getAttribute('href')?.slice(1);
+        return id ? document.getElementById(id) : null;
+      })
+      .filter(Boolean);
+
+    if (sections.length > 0) {
+      const tocObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              const activeId = entry.target.getAttribute('id');
+              tocLinks.forEach((l) => {
+                l.classList.toggle('active', l.getAttribute('href') === `#${activeId}`);
+              });
+            }
+          });
+        },
+        { rootMargin: '-110px 0px -65% 0px', threshold: 0 }
+      );
+      sections.forEach((sec) => tocObserver.observe(sec));
+    }
+  }
 });

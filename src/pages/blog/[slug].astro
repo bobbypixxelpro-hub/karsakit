@@ -1,0 +1,397 @@
+---
+import MainLayout from '@/layouts/MainLayout.astro';
+import { getBlogPostsSorted } from '@/data/catalog';
+import { formatTanggal, slugify } from '@/lib/helpers';
+
+const { slug = '' } = Astro.params;
+const sortedPosts = getBlogPostsSorted();
+const post = sortedPosts.find((p) => p.slug === slug);
+
+if (!post) {
+  return Astro.redirect('/404');
+}
+
+const related = sortedPosts.filter((p) => p.id !== post.id).slice(0, 3);
+const readAlsoPost = related[0] ?? null;
+
+type Block =
+  | { type: 'h2'; id: string; text: string }
+  | { type: 'h3'; text: string }
+  | { type: 'paragraph'; text: string; isLead?: boolean; isClosing?: boolean }
+  | { type: 'summary'; title: string; items: string[] }
+  | { type: 'ul'; items: string[] }
+  | { type: 'ol'; items: string[] }
+  | { type: 'table'; headers: string[]; rows: string[][] };
+
+function parseTableRow(line: string): string[] {
+  return line
+    .replace(/^\|/, '')
+    .replace(/\|$/, '')
+    .split('|')
+    .map((cell) => cell.trim());
+}
+
+function splitLabelAndBody(text: string): { label: string; body: string } | null {
+  const colonIdx = text.indexOf(':');
+  if (colonIdx > 0 && colonIdx <= 42) {
+    const label = text.slice(0, colonIdx + 1);
+    const body = text.slice(colonIdx + 1);
+    if (body.trim().length > 0) {
+      return { label, body };
+    }
+  }
+  return null;
+}
+
+function parseArticleContent(raw: string): {
+  blocks: Block[];
+  toc: { id: string; text: string }[];
+} {
+  const lines = raw.split('\n').map((l) => l.trim());
+  const blocks: Block[] = [];
+  const toc: { id: string; text: string }[] = [];
+  const usedIds = new Map<string, number>();
+  let i = 0;
+  let seenFirstParagraph = false;
+
+  const nextAnchorId = (heading: string) => {
+    const base = slugify(heading);
+    const count = usedIds.get(base) ?? 0;
+    usedIds.set(base, count + 1);
+    return count === 0 ? base : `${base}-${count + 1}`;
+  };
+
+  while (i < lines.length) {
+    const line = lines[i];
+    if (!line) {
+      i++;
+      continue;
+    }
+
+    if (line.startsWith('|')) {
+      const tableLines: string[] = [];
+      while (i < lines.length && lines[i].startsWith('|')) {
+        tableLines.push(lines[i]);
+        i++;
+      }
+      if (tableLines.length >= 2) {
+        const headers = parseTableRow(tableLines[0]);
+        const dataLines = tableLines.slice(1).filter((row) => !/^\|[\s:-]+\|/.test(row));
+        const rows = dataLines.map(parseTableRow);
+        blocks.push({ type: 'table', headers, rows });
+      }
+      continue;
+    }
+
+    if (line.startsWith('## ')) {
+      const title = line.slice(3).trim();
+      const id = nextAnchorId(title);
+
+      // Render "Ringkasan Inti" directly as a LokaJatim-style highlighted summary box
+      if (title.toLowerCase() === 'ringkasan inti') {
+        i++;
+        while (i < lines.length && !lines[i]) i++;
+        const items: string[] = [];
+        while (i < lines.length && (lines[i].startsWith('- ') || lines[i].startsWith('•'))) {
+          items.push(lines[i].replace(/^(-|•)\s*/, ''));
+          i++;
+        }
+        toc.push({ id, text: title });
+        blocks.push({ type: 'h2', id, text: title });
+        if (items.length > 0) {
+          blocks.push({ type: 'summary', title, items });
+        }
+        continue;
+      }
+
+      toc.push({ id, text: title });
+      blocks.push({ type: 'h2', id, text: title });
+      i++;
+      continue;
+    }
+
+    if (line.startsWith('### ')) {
+      blocks.push({ type: 'h3', text: line.slice(4).trim() });
+      i++;
+      continue;
+    }
+
+    if (line.startsWith('- ') || line.startsWith('•')) {
+      const items: string[] = [];
+      while (i < lines.length && (lines[i].startsWith('- ') || lines[i].startsWith('•'))) {
+        items.push(lines[i].replace(/^(-|•)\s*/, ''));
+        i++;
+      }
+      blocks.push({ type: 'ul', items });
+      continue;
+    }
+
+    if (/^\d+\.\s+/.test(line)) {
+      const items: string[] = [];
+      while (i < lines.length && /^\d+\.\s+/.test(lines[i])) {
+        items.push(lines[i].replace(/^\d+\.\s+/, ''));
+        i++;
+      }
+      blocks.push({ type: 'ol', items });
+      continue;
+    }
+
+    if (line.endsWith(':') && line.length <= 90 && !line.includes('http')) {
+      const title = line.slice(0, -1);
+      const id = nextAnchorId(title);
+      toc.push({ id, text: title });
+      blocks.push({ type: 'h2', id, text: title });
+      i++;
+      continue;
+    }
+
+    const isLead = !seenFirstParagraph;
+    seenFirstParagraph = true;
+    const isClosing =
+      line.includes('Hubungi tim KarsaKit') || line.includes('konsultasi gratis');
+    blocks.push({ type: 'paragraph', text: line, isLead, isClosing });
+    i++;
+  }
+
+  return { blocks, toc };
+}
+
+const { blocks: contentBlocks, toc } = parseArticleContent(post.content);
+const conclusionIdx = contentBlocks.findIndex(
+  (b) => b.type === 'h2' && b.text.toLowerCase().includes('kesimpulan')
+);
+---
+
+<MainLayout title={`${post.title} — KarsaKit`}>
+  <section class="sk-page-header">
+    <div class="container-xl">
+      <nav aria-label="Breadcrumb" class="mb-3">
+        <ol class="breadcrumb mb-0 sk-breadcrumb-pill">
+          <li class="breadcrumb-item"><a href="/" class="text-decoration-none" style="color: var(--accent-bright);">Beranda</a></li>
+          <li class="breadcrumb-item"><a href="/blog" class="text-decoration-none" style="color: var(--accent-bright);">Blog</a></li>
+          <li class="breadcrumb-item active text-white" aria-current="page">{post.title}</li>
+        </ol>
+      </nav>
+      <h1 class="h2 fw-bold text-white mb-2">{post.title}</h1>
+      <p class="small text-light-muted mb-0 d-flex flex-wrap align-items-center gap-2">
+        <i class="bi bi-calendar3" style="color: var(--accent-bright);" aria-hidden="true"></i>
+        <span>Diperbarui: {formatTanggal(post.published_at)} &bull; {post.category} &bull; Oleh Tim Redaksi KarsaKit</span>
+      </p>
+    </div>
+  </section>
+
+  <section class="sk-section-navy py-5">
+    <div class="container-xl">
+      <div class="row gy-4 g-lg-5 align-items-start">
+        <div class="col-lg-8">
+          <article class="sk-article-content">
+            <figure class="sk-article-figure mt-0">
+              <img src={post.image || '/assets/img/kit-eksklusif.webp'} alt={post.title} />
+              <figcaption>{post.excerpt}</figcaption>
+            </figure>
+
+            {contentBlocks.map((block, idx) => (
+              <>
+                {readAlsoPost && idx === conclusionIdx && (
+                  <blockquote class="sk-baca-juga">
+                    <span>Baca Juga: </span>
+                    <a href={`/blog/${readAlsoPost.slug}`}>{readAlsoPost.title}</a>
+                  </blockquote>
+                )}
+
+                {block.type === 'h2' && (
+                  <h2 id={block.id} class="h4 fw-bold text-white mt-4 mb-2">
+                    {block.text}
+                  </h2>
+                )}
+
+                {block.type === 'h3' && (
+                  <h3 class="h6 fw-bold mt-3 mb-2" style="color: var(--accent-bright);">
+                    {block.text}
+                  </h3>
+                )}
+
+                {block.type === 'summary' && (
+                  <div class="sk-summary-box">
+                    <div class="sk-summary-title">
+                      <i class="bi bi-bookmark-star-fill" aria-hidden="true"></i>
+                      <span>Poin Utama Artikel</span>
+                    </div>
+                    <ul class="sk-check-list small text-light-muted mb-0">
+                      {block.items.map((item) => {
+                        const split = splitLabelAndBody(item);
+                        return (
+                          <li>
+                            {split ? (
+                              <>
+                                <strong class="text-white">{split.label}</strong>
+                                {split.body}
+                              </>
+                            ) : (
+                              item
+                            )}
+                          </li>
+                        );
+                      })}
+                    </ul>
+                  </div>
+                )}
+
+                {block.type === 'table' && (
+                  <div class="table-responsive sk-article-table-wrap my-3">
+                    <table class="table table-dark table-striped sk-article-table align-middle mb-0 small">
+                      <thead>
+                        <tr>
+                          {block.headers.map((h) => (
+                            <th>{h}</th>
+                          ))}
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {block.rows.map((row) => (
+                          <tr>
+                            {row.map((cell, cIdx) => (
+                              <td class={cIdx === 0 ? 'fw-semibold text-white' : ''}>{cell}</td>
+                            ))}
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                )}
+
+                {block.type === 'ul' && (
+                  <ul class="sk-check-list small text-light-muted mb-3">
+                    {block.items.map((item) => {
+                      const split = splitLabelAndBody(item);
+                      return (
+                        <li>
+                          {split ? (
+                            <>
+                              <strong class="text-white">{split.label}</strong>
+                              {split.body}
+                            </>
+                          ) : (
+                            item
+                          )}
+                        </li>
+                      );
+                    })}
+                  </ul>
+                )}
+
+                {block.type === 'ol' && (
+                  <ol class="text-light-muted mb-3 ps-3" style="line-height: 1.75;">
+                    {block.items.map((item) => {
+                      const split = splitLabelAndBody(item);
+                      return (
+                        <li class="mb-1">
+                          {split ? (
+                            <>
+                              <strong class="text-white">{split.label}</strong>
+                              {split.body}
+                            </>
+                          ) : (
+                            item
+                          )}
+                        </li>
+                      );
+                    })}
+                  </ol>
+                )}
+
+                {block.type === 'paragraph' && (
+                  <p
+                    class={
+                      block.isLead
+                        ? 'sk-article-lead'
+                        : block.isClosing
+                          ? 'fw-semibold mb-0 mt-3'
+                          : 'text-light-muted mb-3'
+                    }
+                    style={
+                      block.isClosing
+                        ? 'color: var(--accent-bright); line-height: 1.75;'
+                        : block.isLead
+                          ? undefined
+                          : 'line-height: 1.8;'
+                    }
+                  >
+                    {block.text}
+                  </p>
+                )}
+              </>
+            ))}
+          </article>
+        </div>
+
+        <aside class="col-lg-4">
+          <div class="sk-blog-sidebar-sticky">
+            {toc.length > 0 && (
+              <div class="sk-toc-card mb-4">
+                <div class="sk-toc-heading">
+                  <i class="bi bi-list-ul" aria-hidden="true"></i>
+                  <span>Daftar Isi Artikel</span>
+                </div>
+                <ul class="sk-toc-list">
+                  {toc.map((item, idx) => (
+                    <li>
+                      <a href={`#${item.id}`} class={idx === 0 ? 'active' : ''}>
+                        {item.text}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+
+            <div class="sk-sidebar-cta">
+              <span class="sk-cat-pill mb-3 d-inline-block">KONSULTASI &amp; MOCKUP GRATIS</span>
+              <h3 class="h5 fw-bold text-white mb-2">Butuh Penawaran Souvenir Custom?</h3>
+              <p class="small text-light-muted mb-4">
+                Konsultasikan jumlah, bahan, dan estimasi harga bersama tim B2B KarsaKit. Gratis desain mockup 3D sebelum produksi.
+              </p>
+              <div class="d-grid gap-2">
+                <a href="/minta-penawaran" class="btn sk-btn-gold py-2">
+                  Minta Penawaran &amp; Mockup
+                </a>
+                <button type="button" class="btn sk-btn-outline" data-share-url>
+                  Salin Tautan Artikel
+                </button>
+                <a href="/blog" class="btn btn-sm btn-outline-light rounded-pill">
+                  &larr; Kembali ke Semua Artikel
+                </a>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      {related.length > 0 && (
+        <div class="mt-5 pt-4 border-top border-secondary-subtle">
+          <h2 class="h4 fw-bold text-white mb-4">Artikel Terkait</h2>
+          <div class="row g-4">
+            {related.map((rel) => (
+              <div class="col-md-4">
+                <article class="sk-portfolio-card">
+                  <a href={`/blog/${rel.slug}`} class="d-block">
+                    <img src={rel.image || '/assets/img/kit-eksklusif.webp'} alt={rel.title} class="sk-portfolio-img" />
+                  </a>
+                  <div class="p-3 d-flex flex-column flex-grow-1">
+                    <h3 class="h6 fw-bold text-white mb-3">
+                      <a href={`/blog/${rel.slug}`} class="text-white text-decoration-none">{rel.title}</a>
+                    </h3>
+                    <a href={`/blog/${rel.slug}`} class="small fw-bold text-decoration-none mt-auto d-inline-flex align-items-center gap-1" style="color: var(--accent-bright);">
+                      <span>Baca Artikel</span>
+                      <i class="bi bi-arrow-right" aria-hidden="true"></i>
+                    </a>
+                  </div>
+                </article>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+    </div>
+  </section>
+</MainLayout>

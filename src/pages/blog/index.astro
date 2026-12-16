@@ -1,0 +1,88 @@
+---
+import MainLayout from '@/layouts/MainLayout.astro';
+import { getBlogPostsSorted } from '@/data/catalog';
+import { formatTanggal } from '@/lib/helpers';
+
+const q = (Astro.url.searchParams.get('q') ?? '').trim();
+const qLower = q.toLowerCase();
+const sortedPosts = getBlogPostsSorted();
+
+const posts = qLower
+  ? sortedPosts.filter(
+      (post) =>
+        post.title.toLowerCase().includes(qLower) ||
+        post.excerpt.toLowerCase().includes(qLower) ||
+        post.category.toLowerCase().includes(qLower)
+    )
+  : sortedPosts;
+---
+
+<MainLayout title="Blog & Panduan Pengadaan — KarsaKit">
+  <section class="sk-page-header">
+    <div class="container-xl">
+      <nav aria-label="Breadcrumb" class="mb-3">
+        <ol class="breadcrumb mb-0 sk-breadcrumb-pill">
+          <li class="breadcrumb-item"><a href="/" class="text-decoration-none" style="color: var(--accent-bright);">Beranda</a></li>
+          <li class="breadcrumb-item active text-white" aria-current="page">Blog</li>
+        </ol>
+      </nav>
+      <h1 class="h2 fw-bold text-white mb-2">Blog &amp; Panduan Pengadaan Seminar Kit</h1>
+      <p class="text-light-muted mb-0">Tips memilih merchandise event, dokumen SPK/PPN, dan inspirasi corporate gift untuk perusahaan dan kampus.</p>
+    </div>
+  </section>
+
+  <section class="sk-section-navy py-5">
+    <div class="container-xl">
+      <form method="GET" action="/blog" class="sk-navy-card mb-4">
+        <div class="row g-2 align-items-center">
+          <div class="col-md-9">
+            <input type="text" name="q" value={q} class="form-control" placeholder="Cari artikel (contoh: Souvenir Malang, Tumbler, Wisuda, WhatsApp)..." />
+          </div>
+          <div class="col-md-3 d-flex gap-2">
+            <button type="submit" class="btn sk-btn-gold flex-grow-1">Cari Artikel</button>
+            {q && <a href="/blog" class="btn sk-btn-outline">Reset</a>}
+          </div>
+        </div>
+      </form>
+
+      <div class="d-flex justify-content-between align-items-center mb-4">
+        <p class="small text-light-muted mb-0">Menampilkan <strong>{posts.length}</strong> artikel pilihan</p>
+      </div>
+
+      {posts.length === 0 ? (
+        <div class="sk-navy-card text-center py-5">
+          <h2 class="h5 fw-bold text-white mb-2">Artikel Tidak Ditemukan</h2>
+          <a href="/blog" class="btn sk-btn-gold mt-2">Tampilkan Semua Artikel</a>
+        </div>
+      ) : (
+        <div class="row g-4">
+          {posts.map((post) => (
+            <div class="col-sm-6 col-lg-4">
+              <article class="sk-portfolio-card">
+                <a href={`/blog/${post.slug}`} class="d-block">
+                  <img src={post.image || '/assets/img/kit-eksklusif.webp'} alt={post.title} class="sk-portfolio-img" />
+                </a>
+                <div class="p-4 d-flex flex-column flex-grow-1">
+                  <div class="small text-light-muted mb-2 d-flex align-items-center gap-2">
+                    <i class="bi bi-calendar3" style="color: var(--accent-bright);" aria-hidden="true"></i>
+                    <span>{formatTanggal(post.published_at)} &bull; {post.read_time}</span>
+                  </div>
+                  <h2 class="h5 fw-bold text-white mb-2">
+                    <a href={`/blog/${post.slug}`} class="text-white text-decoration-none">{post.title}</a>
+                  </h2>
+                  <p class="small text-light-muted mb-3 flex-grow-1">{post.excerpt}</p>
+                  <div class="pt-2 border-top border-secondary-subtle mt-auto">
+                    <a href={`/blog/${post.slug}`} class="small fw-bold text-decoration-none d-inline-flex align-items-center gap-1" style="color: var(--accent-bright);">
+                      <span>Baca Artikel</span>
+                      <i class="bi bi-arrow-right" aria-hidden="true"></i>
+                    </a>
+                  </div>
+                </div>
+              </article>
+            </div>
+          ))}
+        </div>
+      )}
+    </div>
+  </section>
+</MainLayout>
