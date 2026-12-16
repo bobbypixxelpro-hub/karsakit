@@ -35,7 +35,7 @@ const tabs = ['Semua', ...Array.from(new Set(items.map((i) => i.category)))];
         {items.map((item) => (
           <div class="col-md-6 col-lg-4" data-portfolio-card data-portfolio-cat={item.category}>
             <article class="sk-portfolio-card">
-              <img src={item.image || '/assets/img/kit-eksklusif.svg'} alt={item.title} class="sk-portfolio-img" />
+              <img src={item.image || '/assets/img/kit-eksklusif.webp'} alt={item.title} class="sk-portfolio-img" />
               <div class="p-4 d-flex flex-column flex-grow-1">
                 <div class="d-flex justify-content-between align-items-center mb-2">
                   <span class="sk-cat-pill">{item.category}</span>

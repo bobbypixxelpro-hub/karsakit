@@ -129,7 +129,7 @@ export const products: Product[] = [
     material: 'Kanvas Tebal + Kulit Sintetis + Stainless SUS304',
     print_method: 'Sablon DTF, Emboss Logo & Laser Grafir',
     lead_time: '10-14 Hari Kerja',
-    image: '/assets/img/kit-eksklusif.svg',
+    image: '/assets/img/kit-eksklusif.webp',
     is_popular: 1,
     status: 'active',
   },
@@ -146,7 +146,7 @@ export const products: Product[] = [
     material: 'Blacu / Spunbond 75gsm + Art Carton 260gsm',
     print_method: 'Offset Full Color & Sublimasi',
     lead_time: '7-10 Hari Kerja',
-    image: '/assets/img/kit-ekonomis.svg',
+    image: '/assets/img/kit-ekonomis.webp',
     is_popular: 1,
     status: 'active',
   },
@@ -163,7 +163,7 @@ export const products: Product[] = [
     material: 'Hardbox Linen + Stainless 304 + PU Leather',
     print_method: 'Laser Grafir + Hot Foil Stamping',
     lead_time: '10-14 Hari Kerja',
-    image: '/assets/img/kit-vip.svg',
+    image: '/assets/img/kit-vip.webp',
     is_popular: 1,
     status: 'active',
   },
@@ -180,7 +180,7 @@ export const products: Product[] = [
     material: 'Stainless Steel SUS304 Food Grade',
     print_method: 'Laser Grafir / UV Print Full Wrap',
     lead_time: '5-8 Hari Kerja',
-    image: '/assets/img/kit-tumbler.svg',
+    image: '/assets/img/kit-tumbler.webp',
     is_popular: 1,
     status: 'active',
   },
@@ -197,7 +197,7 @@ export const products: Product[] = [
     material: 'Polyester Tisu Grade A + Kait Nikel',
     print_method: 'Sublimasi Digital Full Color 2 Sisi',
     lead_time: '4-7 Hari Kerja',
-    image: '/assets/img/kit-lanyard.svg',
+    image: '/assets/img/kit-lanyard.webp',
     is_popular: 0,
     status: 'active',
   },
@@ -214,7 +214,7 @@ export const products: Product[] = [
     material: 'PU Leather / Hardcover + Bookpaper 80gsm',
     print_method: 'Blind Emboss, Foil Emas/Perak & UV Print',
     lead_time: '7-12 Hari Kerja',
-    image: '/assets/img/kit-agenda.svg',
+    image: '/assets/img/kit-agenda.webp',
     is_popular: 0,
     status: 'active',
   },
@@ -231,7 +231,7 @@ export const products: Product[] = [
     material: 'Rigid Box Custom + Keramik / Kanvas',
     print_method: 'UV Print & Pita Sablon Brand',
     lead_time: '10-14 Hari Kerja',
-    image: '/assets/img/kit-hampers.svg',
+    image: '/assets/img/kit-hampers.webp',
     is_popular: 0,
     status: 'active',
   },
@@ -248,7 +248,7 @@ export const products: Product[] = [
     material: 'Kanvas Marsoto / Drill + Resleting YKK',
     print_method: 'Sablon Plastisol / DTF / Bordir Komputer',
     lead_time: '7-10 Hari Kerja',
-    image: '/assets/img/kit-totebag.svg',
+    image: '/assets/img/kit-totebag.webp',
     is_popular: 0,
     status: 'active',
   },
@@ -265,7 +265,7 @@ export const products: Product[] = [
     material: 'Cotton Combed 24s + Box E-Flute Printing',
     print_method: 'DTF, Laser Grafir & Offset Box',
     lead_time: '10-14 Hari Kerja',
-    image: '/assets/img/kit-welcome.svg',
+    image: '/assets/img/kit-welcome.webp',
     is_popular: 1,
     status: 'active',
   },
@@ -282,7 +282,7 @@ export const products: Product[] = [
     material: 'Metal Aluminium + Art Carton 260gsm',
     print_method: 'Laser Grafir + Offset Full Color',
     lead_time: '5-9 Hari Kerja',
-    image: '/assets/img/kit-pulpen.svg',
+    image: '/assets/img/kit-pulpen.webp',
     is_popular: 0,
     status: 'active',
   },
@@ -300,7 +300,7 @@ export const portfolioItems: PortfolioItem[] = [
     tag_2: '3 Hari',
     tag_3: '500 Paket',
     client_name: 'Kementerian & Asosiasi Profesi',
-    image: '/assets/img/kit-eksklusif.svg',
+    image: '/assets/img/kit-eksklusif.webp',
   },
   {
     id: 2,
@@ -313,7 +313,7 @@ export const portfolioItems: PortfolioItem[] = [
     tag_2: 'Jahit Presisi',
     tag_3: '1.000 Pcs',
     client_name: 'BPSDM Provinsi',
-    image: '/assets/img/kit-totebag.svg',
+    image: '/assets/img/kit-totebag.webp',
   },
   {
     id: 3,
@@ -326,7 +326,7 @@ export const portfolioItems: PortfolioItem[] = [
     tag_2: 'Akrilik UV',
     tag_3: '2.500 Paket',
     client_name: 'Universitas Negeri',
-    image: '/assets/img/kit-ekonomis.svg',
+    image: '/assets/img/kit-ekonomis.webp',
   },
   {
     id: 4,
@@ -339,7 +339,7 @@ export const portfolioItems: PortfolioItem[] = [
     tag_2: 'Faktur PPN',
     tag_3: '350 Paket',
     client_name: 'Korporasi BUMN',
-    image: '/assets/img/kit-eksklusif.svg',
+    image: '/assets/img/kit-eksklusif.webp',
   },
   {
     id: 5,
@@ -352,7 +352,7 @@ export const portfolioItems: PortfolioItem[] = [
     tag_2: 'Hardbox Mewah',
     tag_3: '200 Set',
     client_name: 'Perbankan Nasional',
-    image: '/assets/img/kit-vip.svg',
+    image: '/assets/img/kit-vip.webp',
   },
   {
     id: 6,
@@ -365,7 +365,7 @@ export const portfolioItems: PortfolioItem[] = [
     tag_2: 'BPA-Free',
     tag_3: '500 Paket',
     client_name: 'Yayasan Pendidikan',
-    image: '/assets/img/kit-ekonomis.svg',
+    image: '/assets/img/kit-ekonomis.webp',
   },
   {
     id: 7,
@@ -378,7 +378,7 @@ export const portfolioItems: PortfolioItem[] = [
     tag_2: 'Bordir Komputer',
     tag_3: '1.500 Pcs',
     client_name: 'Institut Teknologi',
-    image: '/assets/img/kit-welcome.svg',
+    image: '/assets/img/kit-welcome.webp',
   },
   {
     id: 8,
@@ -391,7 +391,7 @@ export const portfolioItems: PortfolioItem[] = [
     tag_2: 'Dryfit Anti-UV',
     tag_3: '300 Peserta',
     client_name: 'Perusahaan Energi',
-    image: '/assets/img/kit-welcome.svg',
+    image: '/assets/img/kit-welcome.webp',
   },
   {
     id: 9,
@@ -404,7 +404,7 @@ export const portfolioItems: PortfolioItem[] = [
     tag_2: 'Kayu Jati',
     tag_3: '150 Set',
     client_name: 'Pemerintah Kota',
-    image: '/assets/img/kit-vip.svg',
+    image: '/assets/img/kit-vip.webp',
   },
   {
     id: 10,
@@ -417,7 +417,7 @@ export const portfolioItems: PortfolioItem[] = [
     tag_2: 'Garansi 1 Tahun',
     tag_3: '400 Pcs',
     client_name: 'Perusahaan Teknologi',
-    image: '/assets/img/kit-vip.svg',
+    image: '/assets/img/kit-vip.webp',
   },
   {
     id: 11,
@@ -430,7 +430,7 @@ export const portfolioItems: PortfolioItem[] = [
     tag_2: 'Bookpaper',
     tag_3: '1.000 Pcs',
     client_name: 'Grup Manufaktur',
-    image: '/assets/img/kit-agenda.svg',
+    image: '/assets/img/kit-agenda.webp',
   },
   {
     id: 12,
@@ -443,76 +443,202 @@ export const portfolioItems: PortfolioItem[] = [
     tag_2: 'Laser Grafir',
     tag_3: '500 Pcs',
     client_name: 'Asuransi & Finansial',
-    image: '/assets/img/kit-tumbler.svg',
+    image: '/assets/img/kit-tumbler.webp',
   },
 ];
 
 export const blogPosts: BlogPost[] = [
   {
     id: 1,
-    title: '7 Tips Memilih Paket Seminar Kit yang Berkesan dan Tidak Terbuang',
+    title: '7 Tips Memilih Paket Seminar Kit yang Berkesan',
     slug: 'tips-memilih-paket-seminar-kit-berkesan',
     category: 'Panduan Pengadaan',
     excerpt: 'Memilih isi seminar kit tidak cukup hanya murah—pertimbangkan fungsi harian peserta agar logo instansi Anda terus diingat.',
     content:
       'Pemilihan seminar kit yang tepat berperan besar dalam membangun kesan profesional sebuah acara. Utamakan produk fungsional seperti tumbler stainless SUS304, tote bag kanvas kuat, dan notebook bookpaper agar tetap digunakan peserta setelah acara berakhir.\n\nPastikan pula vendor menyediakan mockup 3D pra-produksi serta sampel fisik (dummy) untuk memverifikasi ketajaman warna sablon maupun presisi grafir sebelum produksi massal dimulai.',
     read_time: '4 mnt baca',
-    image: '/assets/img/kit-eksklusif.svg',
+    image: '/assets/img/kit-eksklusif.webp',
   },
   {
     id: 2,
-    title: 'Panduan Dokumen Pengadaan B2B: SPK, PKP, PPN 11%, dan Faktur Pajak',
+    title: 'Panduan Dokumen Pengadaan B2B SPK PKP dan PPN',
     slug: 'panduan-dokumen-pengadaan-b2b-spk-ppn',
     category: 'Pengadaan Instansi',
     excerpt: 'Hal-hal administratif yang wajib disiapkan tim procurement perusahaan, BUMN, dan dinas saat memesan merchandise custom.',
     content:
       'Untuk pengadaan instansi pemerintah dan BUMN, kelengkapan legalitas vendor sama pentingnya dengan kualitas barang. Vendor terpercaya harus mampu menerbitkan penawaran harga resmi ber-kop perusahaan, menerima Surat Perintah Kerja (SPK), mendukung termin pembayaran sesuai kesepakatan, serta menerbitkan Faktur Pajak PPN 11% dan bukti potong PPh 22/23 secara tertib.',
     read_time: '5 mnt baca',
-    image: '/assets/img/kit-vip.svg',
+    image: '/assets/img/kit-vip.webp',
   },
   {
     id: 3,
-    title: 'Perbedaan Laser Grafir vs UV Print pada Tumbler Stainless SUS304',
+    title: 'Laser Grafir vs UV Print pada Tumbler Stainless',
     slug: 'perbedaan-laser-grafir-uv-print-tumbler',
     category: 'Edukasi Produk',
     excerpt: 'Kapan sebaiknya memilih laser grafir yang elegan atau UV print full color untuk branding tumbler perusahaan Anda?',
     content:
       'Laser grafir mengikis lapisan powder coating tumbler sehingga menampilkan warna asli logam stainless di bawahnya—hasilnya permanen, elegan, dan tahan cuci seumur hidup. Sementara UV print mampu mencetak logo gradasi penuh warna (CMYK + white ink) secara presisi pada permukaan melengkung.\n\nPilih laser grafir untuk corporate gift eksekutif, dan UV print untuk event brand aktivasi yang membutuhkan warna logo cerah.',
     read_time: '3 mnt baca',
-    image: '/assets/img/kit-tumbler.svg',
+    image: '/assets/img/kit-tumbler.webp',
   },
   {
     id: 4,
-    title: 'Ide Employee Welcome Kit Modern untuk Meningkatkan Retensi Karyawan Baru',
+    title: 'Ide Employee Welcome Kit Modern untuk Karyawan Baru',
     slug: 'ide-employee-welcome-kit-modern',
     category: 'Corporate Culture',
     excerpt: 'Kombinasi merchandise harian yang membuat karyawan baru langsung merasa menjadi bagian dari tim sejak hari pertama.',
     content:
       'Onboarding box yang dirancang rapi menciptakan pengalaman pertama yang hangat. Kombinasikan kaos polo/t-shirt katun combed 24s, lanyard tisu full printing dengan ID holder, tumbler meja kerja, serta buku panduan budaya perusahaan yang dikemas dalam corrugated box berlogo.',
     read_time: '4 mnt baca',
-    image: '/assets/img/kit-welcome.svg',
+    image: '/assets/img/kit-welcome.webp',
   },
   {
     id: 5,
-    title: 'Memilih Bahan Tas Seminar: Kanvas Marsoto, Drill, atau Spunbond?',
+    title: 'Memilih Bahan Tas Seminar Kanvas Drill atau Spunbond',
     slug: 'memilih-bahan-tas-seminar-kanvas-drill-spunbond',
     category: 'Edukasi Produk',
     excerpt: 'Kenali karakteristik ketebalan kain, kapasitas beban, dan estimasi anggaran untuk masing-masing jenis tas seminar.',
     content:
       'Untuk acara diklat atau simposium yang menyertakan modul cetak tebal maupun laptop, bahan kanvas marsoto atau dinir D300/D1680 sangat disarankan karena jahitan bartack-nya kuat. Sedangkan untuk seminar mahasiswa berkapasitas ribuan peserta dengan anggaran ketat, tas blacu atau spunbond 75–100gsm menjadi opsi yang paling efisien.',
     read_time: '4 mnt baca',
-    image: '/assets/img/kit-totebag.svg',
+    image: '/assets/img/kit-totebag.webp',
   },
   {
     id: 6,
-    title: 'Strategi Menyiapkan Hampers & Corporate Gift Box Akhir Tahun Tanpa Terlambat',
+    title: 'Strategi Menyiapkan Hampers dan Gift Box Akhir Tahun',
     slug: 'strategi-hampers-corporate-gift-akhir-tahun',
     category: 'Corporate Gift',
     excerpt: 'Timeline pemesanan ideal H-30 sebelum acara agar proses mockup, produksi massal, dan QC berjalan mulus.',
     content:
       'Periode kuartal keempat dan menjelang hari raya biasanya mengalami lonjakan antrean produksi percetakan dan konveksi. Mengamankan jadwal produksi minimal 3–4 minggu sebelum tanggal pengiriman memberi ruang cukup untuk persetujuan dummy fisik dan inspeksi kualitas sebelum distribusi ke berbagai kota.',
     read_time: '3 mnt baca',
-    image: '/assets/img/kit-hampers.svg',
+    image: '/assets/img/kit-hampers.webp',
+  },
+  {
+    id: 7,
+    title: 'Souvenir Custom Malang untuk Kantor Pilihan dan Harga',
+    slug: 'souvenir-custom-malang-untuk-kantor',
+    category: 'Souvenir Kantor',
+    excerpt:
+      'Pilihan souvenir custom Malang untuk kantor (tumbler, notebook, tote bag, gift set VIP), kisaran harga 2026, MOQ, dan tips hemat budget.',
+    content: `Souvenir custom Malang untuk kantor umumnya berupa tumbler, notebook, pulpen, tote bag, atau gift set berlogo, dengan harga indikatif Rp15.000 sampai Rp350.000 lebih per pcs.
+
+Ringkasan Inti:
+• Alat tulis berkisar Rp15.000–Rp40.000/pcs, tumbler vakum premium Rp75.000–Rp180.000/pcs.
+• Gift set VIP berkisar Rp150.000–Rp350.000+/pcs dengan MOQ 20–50 pcs, sedangkan plakat penghargaan Rp150.000–Rp400.000+/pcs (MOQ 1–10 pcs).
+• Barang massal umumnya MOQ 50–100 pcs dengan waktu produksi standar 7–14 hari kerja.
+
+Souvenir untuk Karyawan vs Klien VIP:
+• Karyawan: pilih barang harian seperti tumbler, notebook, pulpen, tote bag, mousepad, atau polo seragam agar sering dipakai dan memperkuat identitas perusahaan.
+• Klien & Tamu VIP: pilih gift set eksekutif (agenda kulit, pulpen logam, cardholder) atau plakat penghargaan berlogo dalam kemasan hardbox rapi.
+
+Kisaran Harga & MOQ Indikatif 2026:
+• Alat tulis & kertas: Rp15.000–Rp40.000/pcs (MOQ 50–100 pcs)
+• Tas & pouch: Rp25.000–Rp60.000/pcs (MOQ 50–100 pcs)
+• Drinkware (mug, tumbler plastik): Rp40.000–Rp80.000/pcs (MOQ 50–100 pcs)
+• Tumbler vakum premium: Rp75.000–Rp180.000/pcs (MOQ 50–100 pcs)
+• Aksesori teknologi: Rp50.000–Rp150.000/pcs (MOQ 50–100 pcs)
+• Apparel (polo, topi): Rp60.000–Rp150.000/pcs (MOQ 24–50 pcs)
+• Gift set VIP: Rp150.000–Rp350.000+/pcs (MOQ 20–50 pcs)
+• Plakat & penghargaan: Rp150.000–Rp400.000+/pcs (MOQ 1–10 pcs)
+
+Tips Hemat Budget & Teknik Cetak:
+• Gabungkan pesanan antardivisi untuk mencapai harga grosir, gunakan logo satu warna yang kontras, dan pesan 3–4 minggu sebelum acara agar terhindar dari biaya kilat.
+• Gunakan grafir laser untuk tumbler stainless, UV print untuk logo penuh warna, dan sablon untuk jumlah besar. Siapkan file vektor (AI, CDR, atau PDF) dan setujui mockup sebelum DP.
+
+Butuh penawaran souvenir kantor dengan logo perusahaan Anda? Hubungi tim KarsaKit di +62 812-5222-5479 untuk konsultasi gratis.`,
+    read_time: '6 mnt baca',
+    image: '/assets/img/kit-vip.webp',
+  },
+  {
+    id: 8,
+    title: 'Souvenir Wisuda Custom Malang Ide Hemat untuk Angkatan',
+    slug: 'souvenir-wisuda-custom-malang',
+    category: 'Acara Kampus',
+    excerpt:
+      'Ide souvenir wisuda custom Malang per budget Rp10.000 sampai Rp100.000, cara atur iuran angkatan, MOQ, dan checklist panitia kampus.',
+    content: `Souvenir wisuda custom Malang paling praktis berupa tote bag, mug, tumbler, pulpen, notebook, stiker, atau gantungan kunci, dengan budget mulai Rp10.000 sampai Rp100.000 per orang.
+
+Pilihan Berdasarkan Budget:
+• Di bawah Rp20.000: gantungan kunci toga mini, stiker hologram angkatan, atau pulpen custom dalam jumlah besar.
+• Rp20.000–Rp50.000: tote bag atau pouch custom (Rp25.000–Rp60.000/pcs), notebook ramah lingkungan, mug, atau tas belanja lipat dengan area cetak besar untuk logo kampus dan nama angkatan.
+• Di atas Rp50.000: tumbler vakum premium (Rp75.000–Rp180.000/pcs), mini hampers, agenda kulit, atau plakat untuk dosen pembimbing dan pembicara tamu.
+
+Cara Mengatur Iuran & Budget 100 Orang:
+• Contoh 100 tote bag: Rp2.500.000–Rp6.000.000; 100 pulpen/notebook: Rp1.500.000–Rp4.000.000; 100 mug/tumbler plastik: Rp4.000.000–Rp8.000.000.
+• Tambahkan biaya kemasan dan pengiriman, sisakan cadangan kecil, lalu bagi dengan jumlah anggota angkatan. Jika di bawah MOQ (50–100 pcs), gabungkan pesanan beberapa kelompok atau acara dalam satu semester.
+
+Persiapan Panitia & Kesalahan yang Harus Dihindari:
+• Pesan 3–4 minggu sebelum acara (produksi standar 7–14 hari kerja) agar tidak mepet jadwal wisuda.
+• Siapkan file logo vektor (AI, CDR, PDF) agar hasil cetak tajam, bukan gambar beresolusi rendah.
+• Periksa ejaan nama kampus, jurusan, dan tahun pada mockup bersama minimal dua orang sebelum membayar DP.
+
+Butuh penawaran souvenir wisuda untuk angkatan Anda? Hubungi tim KarsaKit di +62 812-5222-5479 untuk konsultasi dan mockup gratis.`,
+    read_time: '5 mnt baca',
+    image: '/assets/img/kit-totebag.webp',
+  },
+  {
+    id: 9,
+    title: 'Cara Pesan Souvenir Custom Malang via WhatsApp Mudah',
+    slug: 'cara-pesan-souvenir-custom-malang-via-whatsapp',
+    category: 'Panduan Pemesanan',
+    excerpt:
+      'Panduan cara pesan souvenir custom Malang via WhatsApp: template pesan pertama, format logo vektor, alur mockup hingga DP, dan tips aman.',
+    content: `Cara pesan souvenir custom Malang via WhatsApp adalah mengirim jenis barang, jumlah, file logo, tanggal butuh, dan budget, lalu menyetujui mockup sebelum membayar DP.
+
+Template Pesan WhatsApp Pertama:
+• Perkenalan: nama, instansi, dan keperluan acara.
+• Barang & jumlah: misalnya tumbler stainless 500 ml atau tote bag kanvas, 100 pcs (MOQ umum 50–100 pcs, gift set mulai 20 pcs, plakat mulai 1 pcs).
+• Tanggal butuh & budget: perkiraan harga per pcs atau total budget.
+• Lampiran: file logo vektor (AI, CDR, atau PDF agar tetap tajam; JPG/PNG resolusi tinggi dapat digambar ulang) serta alamat pengiriman.
+
+7 Langkah Alur Pemesanan:
+1. Kirim kebutuhan dan file logo lewat WhatsApp.
+2. Terima penawaran tertulis berisi harga per pcs, jumlah, kemasan, dan ongkos kirim.
+3. Periksa mockup digital dan ajukan revisi hingga sesuai.
+4. Sepakati harga, jumlah, dan tanggal selesai secara tertulis.
+5. Bayar DP sesuai kesepakatan.
+6. Produksi berjalan (standar 7–14 hari kerja; finishing detail 14–21 hari kerja).
+7. Pelunasan dan pengiriman atau pengambilan barang.
+
+Tips Aman & Tepat Waktu:
+• Pesan 3–4 minggu sebelum acara untuk menghindari biaya produksi kilat.
+• Cek ejaan nama, posisi logo, warna, dan bahan (terutama untuk drinkware) sebelum menyetujui mockup, serta simpan seluruh percakapan dan bukti pembayaran.
+
+Siap memesan? Hubungi tim KarsaKit di +62 812-5222-5479 untuk penawaran dan mockup.`,
+    read_time: '5 mnt baca',
+    image: '/assets/img/about-production.webp',
+  },
+  {
+    id: 10,
+    title: 'Souvenir Custom Malang untuk Kantor Kampus dan Acara',
+    slug: 'souvenir-custom-malang-untuk-kantor-kampus-acara',
+    category: 'Panduan Pengadaan',
+    excerpt:
+      'Panduan lengkap souvenir custom Malang 2026: perbandingan jenis, tabel harga & MOQ per kategori, teknik cetak, dan cara pesan cepat via WhatsApp.',
+    content: `Souvenir custom Malang adalah souvenir bercetak logo atau desain pesanan sendiri dari vendor Malang Raya, cocok untuk kantor, kampus, dan acara dengan budget terukur. Berbeda dari barang ready stock, souvenir custom diproduksi setelah desain disetujui sehingga membutuhkan waktu produksi dan jumlah pesanan minimum (MOQ).
+
+Perbandingan Harga & MOQ Indikatif 2026:
+• Alat tulis & kertas (pulpen, blocknote, notebook): Rp15.000–Rp40.000/pcs | MOQ 50–100 pcs
+• Tas & pouch (tote bag spunbond, pouch, goodie bag kanvas): Rp25.000–Rp60.000/pcs | MOQ 50–100 pcs
+• Drinkware (mug keramik, tumbler plastik): Rp40.000–Rp80.000/pcs | MOQ 50–100 pcs
+• Tumbler vakum premium (stainless SUS 304): Rp75.000–Rp180.000/pcs | MOQ 50–100 pcs
+• Aksesori teknologi (powerbank, flashdisk kartu, mousepad): Rp50.000–Rp150.000/pcs | MOQ 50–100 pcs
+• Apparel (polo, topi bordir): Rp60.000–Rp150.000/pcs | MOQ 24–50 pcs
+• Gift set VIP (agenda kulit, pulpen logam, cardholder): Rp150.000–Rp350.000+/pcs | MOQ 20–50 pcs
+• Plakat & penghargaan (akrilik, kayu): Rp150.000–Rp400.000+/pcs | MOQ 1–10 pcs
+
+Waktu Produksi & Teknik Cetak:
+• Produksi standar memakan 7–14 hari kerja (finishing detail 14–21 hari kerja). Pesan 3–4 minggu sebelum acara agar terhindar dari biaya kilat.
+• Teknik cetak: grafir laser untuk stainless, UV print untuk full color, sablon untuk logo satu warna jumlah besar, dan decal untuk mug keramik. Siapkan file vektor AI, CDR, atau PDF.
+
+Checklist Memilih & Memesan dengan Aman:
+• Bagi total dana dengan jumlah penerima, sisakan anggaran kemasan & ongkir, lalu pilih barang yang benar-benar terpakai.
+• Pastikan penawaran tertulis memuat harga per pcs, MOQ, bahan (food-grade untuk tumbler/mug), jadwal selesai, dan periksa mockup bersama minimal dua orang sebelum membayar DP.
+
+Ingin penawaran dan mockup souvenir custom untuk acara Anda? Hubungi tim KarsaKit di +62 812-5222-5479 untuk konsultasi gratis.`,
+    read_time: '7 mnt baca',
+    image: '/assets/img/hero-seminarkit.webp',
   },
 ];
 

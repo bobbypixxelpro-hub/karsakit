@@ -28,7 +28,7 @@ const tabs = ['Semua', ...Array.from(new Set(items.map((i) => i.category)))];
         {items.map((item) => (
           <div class="col-sm-6 col-lg-4" data-portfolio-card data-portfolio-cat={item.category}>
             <div class="sk-portfolio-card">
-              <img src={item.image || '/assets/img/kit-eksklusif.svg'} alt={item.title} class="sk-portfolio-img" />
+              <img src={item.image || '/assets/img/kit-eksklusif.webp'} alt={item.title} class="sk-portfolio-img" />
               <div class="p-3">
                 <span class="sk-cat-pill mb-2 d-inline-block">{item.category}</span>
                 <h2 class="h6 fw-bold text-white mb-1">{item.title}</h2>
