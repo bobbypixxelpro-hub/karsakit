@@ -48,6 +48,7 @@ export interface BlogPost {
   category: string;
   excerpt: string;
   content: string;
+  published_at: string;
   read_time: string;
   image: string;
 }
@@ -456,6 +457,7 @@ export const blogPosts: BlogPost[] = [
     excerpt: 'Memilih isi seminar kit tidak cukup hanya murah—pertimbangkan fungsi harian peserta agar logo instansi Anda terus diingat.',
     content:
       'Pemilihan seminar kit yang tepat berperan besar dalam membangun kesan profesional sebuah acara. Utamakan produk fungsional seperti tumbler stainless SUS304, tote bag kanvas kuat, dan notebook bookpaper agar tetap digunakan peserta setelah acara berakhir.\n\nPastikan pula vendor menyediakan mockup 3D pra-produksi serta sampel fisik (dummy) untuk memverifikasi ketajaman warna sablon maupun presisi grafir sebelum produksi massal dimulai.',
+    published_at: '2026-12-03',
     read_time: '4 mnt baca',
     image: '/assets/img/kit-eksklusif.webp',
   },
@@ -467,6 +469,7 @@ export const blogPosts: BlogPost[] = [
     excerpt: 'Hal-hal administratif yang wajib disiapkan tim procurement perusahaan, BUMN, dan dinas saat memesan merchandise custom.',
     content:
       'Untuk pengadaan instansi pemerintah dan BUMN, kelengkapan legalitas vendor sama pentingnya dengan kualitas barang. Vendor terpercaya harus mampu menerbitkan penawaran harga resmi ber-kop perusahaan, menerima Surat Perintah Kerja (SPK), mendukung termin pembayaran sesuai kesepakatan, serta menerbitkan Faktur Pajak PPN 11% dan bukti potong PPh 22/23 secara tertib.',
+    published_at: '2026-12-04',
     read_time: '5 mnt baca',
     image: '/assets/img/kit-vip.webp',
   },
@@ -478,6 +481,7 @@ export const blogPosts: BlogPost[] = [
     excerpt: 'Kapan sebaiknya memilih laser grafir yang elegan atau UV print full color untuk branding tumbler perusahaan Anda?',
     content:
       'Laser grafir mengikis lapisan powder coating tumbler sehingga menampilkan warna asli logam stainless di bawahnya—hasilnya permanen, elegan, dan tahan cuci seumur hidup. Sementara UV print mampu mencetak logo gradasi penuh warna (CMYK + white ink) secara presisi pada permukaan melengkung.\n\nPilih laser grafir untuk corporate gift eksekutif, dan UV print untuk event brand aktivasi yang membutuhkan warna logo cerah.',
+    published_at: '2026-12-05',
     read_time: '3 mnt baca',
     image: '/assets/img/kit-tumbler.webp',
   },
@@ -489,6 +493,7 @@ export const blogPosts: BlogPost[] = [
     excerpt: 'Kombinasi merchandise harian yang membuat karyawan baru langsung merasa menjadi bagian dari tim sejak hari pertama.',
     content:
       'Onboarding box yang dirancang rapi menciptakan pengalaman pertama yang hangat. Kombinasikan kaos polo/t-shirt katun combed 24s, lanyard tisu full printing dengan ID holder, tumbler meja kerja, serta buku panduan budaya perusahaan yang dikemas dalam corrugated box berlogo.',
+    published_at: '2026-12-06',
     read_time: '4 mnt baca',
     image: '/assets/img/kit-welcome.webp',
   },
@@ -500,6 +505,7 @@ export const blogPosts: BlogPost[] = [
     excerpt: 'Kenali karakteristik ketebalan kain, kapasitas beban, dan estimasi anggaran untuk masing-masing jenis tas seminar.',
     content:
       'Untuk acara diklat atau simposium yang menyertakan modul cetak tebal maupun laptop, bahan kanvas marsoto atau dinir D300/D1680 sangat disarankan karena jahitan bartack-nya kuat. Sedangkan untuk seminar mahasiswa berkapasitas ribuan peserta dengan anggaran ketat, tas blacu atau spunbond 75–100gsm menjadi opsi yang paling efisien.',
+    published_at: '2026-12-07',
     read_time: '4 mnt baca',
     image: '/assets/img/kit-totebag.webp',
   },
@@ -511,6 +517,7 @@ export const blogPosts: BlogPost[] = [
     excerpt: 'Timeline pemesanan ideal H-30 sebelum acara agar proses mockup, produksi massal, dan QC berjalan mulus.',
     content:
       'Periode kuartal keempat dan menjelang hari raya biasanya mengalami lonjakan antrean produksi percetakan dan konveksi. Mengamankan jadwal produksi minimal 3–4 minggu sebelum tanggal pengiriman memberi ruang cukup untuk persetujuan dummy fisik dan inspeksi kualitas sebelum distribusi ke berbagai kota.',
+    published_at: '2026-12-08',
     read_time: '3 mnt baca',
     image: '/assets/img/kit-hampers.webp',
   },
@@ -547,6 +554,7 @@ Tips Hemat Budget & Teknik Cetak:
 • Gunakan grafir laser untuk tumbler stainless, UV print untuk logo penuh warna, dan sablon untuk jumlah besar. Siapkan file vektor (AI, CDR, atau PDF) dan setujui mockup sebelum DP.
 
 Butuh penawaran souvenir kantor dengan logo perusahaan Anda? Hubungi tim KarsaKit di +62 812-5222-5479 untuk konsultasi gratis.`,
+    published_at: '2026-12-16',
     read_time: '6 mnt baca',
     image: '/assets/img/kit-vip.webp',
   },
@@ -574,6 +582,7 @@ Persiapan Panitia & Kesalahan yang Harus Dihindari:
 • Periksa ejaan nama kampus, jurusan, dan tahun pada mockup bersama minimal dua orang sebelum membayar DP.
 
 Butuh penawaran souvenir wisuda untuk angkatan Anda? Hubungi tim KarsaKit di +62 812-5222-5479 untuk konsultasi dan mockup gratis.`,
+    published_at: '2026-12-16',
     read_time: '5 mnt baca',
     image: '/assets/img/kit-totebag.webp',
   },
@@ -606,6 +615,7 @@ Tips Aman & Tepat Waktu:
 • Cek ejaan nama, posisi logo, warna, dan bahan (terutama untuk drinkware) sebelum menyetujui mockup, serta simpan seluruh percakapan dan bukti pembayaran.
 
 Siap memesan? Hubungi tim KarsaKit di +62 812-5222-5479 untuk penawaran dan mockup.`,
+    published_at: '2026-12-16',
     read_time: '5 mnt baca',
     image: '/assets/img/about-production.webp',
   },
@@ -637,6 +647,7 @@ Checklist Memilih & Memesan dengan Aman:
 • Pastikan penawaran tertulis memuat harga per pcs, MOQ, bahan (food-grade untuk tumbler/mug), jadwal selesai, dan periksa mockup bersama minimal dua orang sebelum membayar DP.
 
 Ingin penawaran dan mockup souvenir custom untuk acara Anda? Hubungi tim KarsaKit di +62 812-5222-5479 untuk konsultasi gratis.`,
+    published_at: '2026-12-16',
     read_time: '7 mnt baca',
     image: '/assets/img/hero-seminarkit.webp',
   },
