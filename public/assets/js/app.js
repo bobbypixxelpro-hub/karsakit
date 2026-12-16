@@ -173,7 +173,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // Bookmarks (localStorage)
-  const BOOKMARK_KEY = 'seminarku_saved';
+  const BOOKMARK_KEY = 'karsakit_saved';
   const loadBookmarks = () => {
     try {
       const parsed = JSON.parse(localStorage.getItem(BOOKMARK_KEY) || '[]');

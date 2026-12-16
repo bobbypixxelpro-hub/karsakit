@@ -67,5 +67,5 @@ const server = http.createServer(async (req, res) => {
 });
 
 server.listen(port, host, () => {
-  console.log(`SeminarKu Astro server listening on http://${host}:${port}`);
+  console.log(`KarsaKit Astro server listening on http://${host}:${port}`);
 });

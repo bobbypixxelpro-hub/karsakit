@@ -13,5 +13,5 @@
   <text x="60" y="212" font-family="Segoe UI, Arial, sans-serif" font-size="38" font-weight="800" fill="#f1c232">&amp; Perlindungan Data</text>
   <text x="60" y="265" font-family="Segoe UI, Arial, sans-serif" font-size="18" fill="#cbd5e1">Mitigasi SQLi, XSS, CSRF &amp; Manajemen Sesi</text>
   <rect x="60" y="340" width="220" height="44" rx="22" fill="#060606" stroke="#f1c232" stroke-width="1.5"/>
-  <text x="170" y="367" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#f1c232">SEMINARKU SECURITY</text>
+  <text x="170" y="367" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#f1c232">KARSAKIT SECURITY</text>
 </svg>

@@ -6,7 +6,7 @@ export interface FlashMessage {
   message: string;
 }
 
-const FLASH_COOKIE = 'seminarku_flash';
+const FLASH_COOKIE = 'karsakit_flash';
 
 export function formatRupiah(amount: number | string): string {
   const val = Number(amount);

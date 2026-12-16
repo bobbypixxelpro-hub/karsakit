@@ -30,7 +30,7 @@ html {
   max-width: 100%;
 }
 
-body.seminarku-body {
+body.karsakit-body {
   font-family: var(--nav-font);
   background-color: var(--sk-bg-navy);
   color: var(--sk-text-light);

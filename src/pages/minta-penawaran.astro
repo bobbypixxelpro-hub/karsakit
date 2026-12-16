@@ -3,7 +3,7 @@ import MainLayout from '@/layouts/MainLayout.astro';
 import { productCategories as categories } from '@/data/catalog';
 import { generateRfqCode, setFlash, type FlashMessage } from '@/lib/helpers';
 
-const RFQ_RECEIPT_COOKIE = 'seminarku_rfq_receipt';
+const RFQ_RECEIPT_COOKIE = 'karsakit_rfq_receipt';
 
 const prefillPaket = (Astro.url.searchParams.get('paket') ?? '').trim();
 const submittedCode = (Astro.url.searchParams.get('kode') ?? '').trim();
@@ -85,7 +85,7 @@ if (submittedCode) {
 }
 ---
 
-<MainLayout title="Formulir Permintaan Penawaran Resmi (RFQ) — SeminarKu" flash={inlineFlash}>
+<MainLayout title="Formulir Permintaan Penawaran Resmi (RFQ) — KarsaKit" flash={inlineFlash}>
   <section class="sk-page-header">
     <div class="container-xl">
       <span class="sk-section-tag">PERMINTAAN PENAWARAN B2B</span>
@@ -183,7 +183,7 @@ if (submittedCode) {
           <div class="col-lg-5">
             <div class="sk-navy-card h-100">
               <span class="sk-cat-pill mb-3 d-inline-block">KEUNGGULAN LAYANAN B2B</span>
-              <h2 class="h5 fw-bold text-white mb-3">Mengapa Mengajukan Penawaran di SeminarKu?</h2>
+              <h2 class="h5 fw-bold text-white mb-3">Mengapa Mengajukan Penawaran di KarsaKit?</h2>
               <ul class="sk-check-list small text-light-muted mb-4">
                 <li><strong>PKP &amp; PPN 11%:</strong> Dukungan administrasi pajak lengkap (Faktur Pajak, PPh 22/23, SPK).</li>
                 <li><strong>Respon &lt; 2 Jam:</strong> Surat Penawaran Harga (SPH) resmi dikirim cepat ke email/WhatsApp Anda.</li>
@@ -194,7 +194,7 @@ if (submittedCode) {
               <div class="p-3 rounded" style="background: rgba(6, 37, 64, 0.7); border: 1px solid rgba(45, 212, 191, 0.25);">
                 <div class="small text-light-muted mb-1">Butuh bantuan langsung tim sales?</div>
                 <strong class="text-white d-block">+62 812-5222-5479 (WhatsApp B2B)</strong>
-                <span class="small text-light-muted">sales@seminarku.id</span>
+                <span class="small text-light-muted">sales@karsakit.id</span>
               </div>
             </div>
           </div>

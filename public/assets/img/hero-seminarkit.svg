@@ -16,7 +16,7 @@
   <path d="M190 155 C190 100 290 100 290 155" stroke="#2dd4bf" stroke-width="10" fill="none" stroke-linecap="round"/>
   <rect x="135" y="150" width="210" height="245" rx="18" fill="#103f6b" stroke="#2dd4bf" stroke-width="3"/>
   <rect x="175" y="210" width="130" height="75" rx="10" fill="#062038" stroke="#2dd4bf" stroke-opacity="0.4"/>
-  <text x="240" y="245" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="800" fill="#2dd4bf">SEMINARKU</text>
+  <text x="240" y="245" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="800" fill="#2dd4bf">KARSAKIT</text>
   <text x="240" y="266" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#cbd5e1">CUSTOM BRANDING</text>
   <!-- Hardcover Agenda -->
   <rect x="375" y="130" width="165" height="235" rx="12" fill="#0f172a" stroke="#38bdf8" stroke-width="3"/>
