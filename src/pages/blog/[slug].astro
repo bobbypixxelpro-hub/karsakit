@@ -12,13 +12,15 @@ if (!post) {
 }
 
 const related = sortedPosts.filter((p) => p.id !== post.id).slice(0, 3);
-const readAlsoPost = related[0] ?? null;
+const readAlsoFirst = related[0] ?? null;
+const readAlsoSecond = related[1] ?? readAlsoFirst;
 
 type Block =
   | { type: 'h2'; id: string; text: string }
   | { type: 'h3'; text: string }
   | { type: 'paragraph'; text: string; isLead?: boolean; isClosing?: boolean }
-  | { type: 'summary'; title: string; items: string[] }
+  | { type: 'quote'; text: string }
+  | { type: 'summary'; id: string; title: string; items: string[] }
   | { type: 'ul'; items: string[] }
   | { type: 'ol'; items: string[] }
   | { type: 'table'; headers: string[]; rows: string[][] };
@@ -53,6 +55,7 @@ function parseArticleContent(raw: string): {
   const usedIds = new Map<string, number>();
   let i = 0;
   let seenFirstParagraph = false;
+  let inConclusion = false;
 
   const nextAnchorId = (heading: string) => {
     const base = slugify(heading);
@@ -83,11 +86,20 @@ function parseArticleContent(raw: string): {
       continue;
     }
 
+    if (line.startsWith('> ')) {
+      const quoteLines: string[] = [];
+      while (i < lines.length && lines[i].startsWith('> ')) {
+        quoteLines.push(lines[i].slice(2).trim());
+        i++;
+      }
+      blocks.push({ type: 'quote', text: quoteLines.join(' ') });
+      continue;
+    }
+
     if (line.startsWith('## ')) {
       const title = line.slice(3).trim();
       const id = nextAnchorId(title);
 
-      // Render "Ringkasan Inti" directly as a LokaJatim-style highlighted summary box
       if (title.toLowerCase() === 'ringkasan inti') {
         i++;
         while (i < lines.length && !lines[i]) i++;
@@ -96,14 +108,11 @@ function parseArticleContent(raw: string): {
           items.push(lines[i].replace(/^(-|•)\s*/, ''));
           i++;
         }
-        toc.push({ id, text: title });
-        blocks.push({ type: 'h2', id, text: title });
-        if (items.length > 0) {
-          blocks.push({ type: 'summary', title, items });
-        }
+        blocks.push({ type: 'summary', id, title, items });
         continue;
       }
 
+      inConclusion = title.toLowerCase().includes('kesimpulan');
       toc.push({ id, text: title });
       blocks.push({ type: 'h2', id, text: title });
       i++;
@@ -139,6 +148,7 @@ function parseArticleContent(raw: string): {
     if (line.endsWith(':') && line.length <= 90 && !line.includes('http')) {
       const title = line.slice(0, -1);
       const id = nextAnchorId(title);
+      inConclusion = title.toLowerCase().includes('kesimpulan');
       toc.push({ id, text: title });
       blocks.push({ type: 'h2', id, text: title });
       i++;
@@ -147,8 +157,11 @@ function parseArticleContent(raw: string): {
 
     const isLead = !seenFirstParagraph;
     seenFirstParagraph = true;
+    const isLastParagraph = !lines.slice(i + 1).some((l) => l.length > 0);
     const isClosing =
-      line.includes('Hubungi tim KarsaKit') || line.includes('konsultasi gratis');
+      (inConclusion && isLastParagraph) ||
+      line.includes('Hubungi tim KarsaKit') ||
+      line.includes('WhatsApp resmi KarsaKit');
     blocks.push({ type: 'paragraph', text: line, isLead, isClosing });
     i++;
   }
@@ -157,6 +170,11 @@ function parseArticleContent(raw: string): {
 }
 
 const { blocks: contentBlocks, toc } = parseArticleContent(post.content);
+const h2Indices = contentBlocks
+  .map((b, idx) => (b.type === 'h2' ? idx : -1))
+  .filter((idx) => idx !== -1);
+const midReadAlsoIdx = h2Indices.length >= 4 ? h2Indices[Math.floor(h2Indices.length / 2)] : -1;
+const secondaryFigureIdx = h2Indices.length >= 2 ? h2Indices[1] : -1;
 const conclusionIdx = contentBlocks.findIndex(
   (b) => b.type === 'h2' && b.text.toLowerCase().includes('kesimpulan')
 );
@@ -175,7 +193,9 @@ const conclusionIdx = contentBlocks.findIndex(
       <h1 class="h2 fw-bold text-white mb-2">{post.title}</h1>
       <p class="small text-light-muted mb-0 d-flex flex-wrap align-items-center gap-2">
         <i class="bi bi-calendar3" style="color: var(--accent-bright);" aria-hidden="true"></i>
-        <span>Diperbarui: {formatTanggal(post.published_at)} &bull; {post.category} &bull; Oleh Tim Redaksi KarsaKit</span>
+        <span>
+          Diperbarui: {formatTanggal(post.published_at)} &bull; {post.article_type || post.category} &bull; Oleh {post.author || 'Tim KarsaKit'}
+        </span>
       </p>
     </div>
   </section>
@@ -186,16 +206,30 @@ const conclusionIdx = contentBlocks.findIndex(
         <div class="col-lg-8">
           <article class="sk-article-content">
             <figure class="sk-article-figure mt-0">
-              <img src={post.image || '/assets/img/kit-eksklusif.webp'} alt={post.title} />
-              <figcaption>{post.excerpt}</figcaption>
+              <img src={post.image || '/assets/img/kit-eksklusif.webp'} alt={post.image_caption || post.title} />
+              <figcaption>{post.image_caption || post.excerpt}</figcaption>
             </figure>
 
             {contentBlocks.map((block, idx) => (
               <>
-                {readAlsoPost && idx === conclusionIdx && (
+                {post.secondary_image && idx === secondaryFigureIdx && (
+                  <figure class="sk-article-figure my-4">
+                    <img src={post.secondary_image} alt={post.secondary_caption || post.title} />
+                    {post.secondary_caption && <figcaption>{post.secondary_caption}</figcaption>}
+                  </figure>
+                )}
+
+                {readAlsoFirst && idx === midReadAlsoIdx && (
                   <blockquote class="sk-baca-juga">
                     <span>Baca Juga: </span>
-                    <a href={`/blog/${readAlsoPost.slug}`}>{readAlsoPost.title}</a>
+                    <a href={`/blog/${readAlsoFirst.slug}`}>{readAlsoFirst.title}</a>
+                  </blockquote>
+                )}
+
+                {readAlsoSecond && idx === conclusionIdx && (
+                  <blockquote class="sk-baca-juga">
+                    <span>Baca Juga: </span>
+                    <a href={`/blog/${readAlsoSecond.slug}`}>{readAlsoSecond.title}</a>
                   </blockquote>
                 )}
 
@@ -212,33 +246,27 @@ const conclusionIdx = contentBlocks.findIndex(
                 )}
 
                 {block.type === 'summary' && (
-                  <div class="sk-summary-box">
-                    <div class="sk-summary-title">
-                      <i class="bi bi-bookmark-star-fill" aria-hidden="true"></i>
-                      <span>Poin Utama Artikel</span>
-                    </div>
-                    <ul class="sk-check-list small text-light-muted mb-0">
-                      {block.items.map((item) => {
-                        const split = splitLabelAndBody(item);
-                        return (
-                          <li>
-                            {split ? (
-                              <>
-                                <strong class="text-white">{split.label}</strong>
-                                {split.body}
-                              </>
-                            ) : (
-                              item
-                            )}
-                          </li>
-                        );
-                      })}
+                  <div id={block.id} class="sk-summary-box">
+                    <ul class="small text-light-muted mb-0 ps-3" style="line-height: 1.7;">
+                      {block.items.map((item) => (
+                        <li class="mb-1">{item}</li>
+                      ))}
                     </ul>
                   </div>
                 )}
 
+                {block.type === 'quote' && (
+                  <div class="sk-wa-template">
+                    <div class="sk-wa-template-label">
+                      <i class="bi bi-whatsapp" aria-hidden="true"></i>
+                      <span>Contoh Template Pesan WhatsApp</span>
+                    </div>
+                    <p class="mb-0 fst-italic">"{block.text}"</p>
+                  </div>
+                )}
+
                 {block.type === 'table' && (
-                  <div class="table-responsive sk-article-table-wrap my-3">
+                  <div class="table-responsive rounded-3 sk-article-table-wrap my-3">
                     <table class="table table-dark table-striped sk-article-table align-middle mb-0 small">
                       <thead>
                         <tr>
@@ -250,9 +278,12 @@ const conclusionIdx = contentBlocks.findIndex(
                       <tbody>
                         {block.rows.map((row) => (
                           <tr>
-                            {row.map((cell, cIdx) => (
-                              <td class={cIdx === 0 ? 'fw-semibold text-white' : ''}>{cell}</td>
-                            ))}
+                            {row.map((cell, cIdx) => {
+                              const isTotal = cIdx === row.length - 1 && cell.startsWith('Rp') && block.headers[cIdx]?.toLowerCase().includes('estimasi');
+                              return (
+                                <td class={cIdx === 0 || isTotal ? 'fw-semibold text-white' : ''}>{cell}</td>
+                              );
+                            })}
                           </tr>
                         ))}
                       </tbody>
@@ -261,11 +292,11 @@ const conclusionIdx = contentBlocks.findIndex(
                 )}
 
                 {block.type === 'ul' && (
-                  <ul class="sk-check-list small text-light-muted mb-3">
+                  <ul class="text-light-muted mb-3 ps-3" style="line-height: 1.75;">
                     {block.items.map((item) => {
                       const split = splitLabelAndBody(item);
                       return (
-                        <li>
+                        <li class="mb-1">
                           {split ? (
                             <>
                               <strong class="text-white">{split.label}</strong>
@@ -304,7 +335,7 @@ const conclusionIdx = contentBlocks.findIndex(
                   <p
                     class={
                       block.isLead
-                        ? 'sk-article-lead'
+                        ? 'lead sk-article-lead fw-medium'
                         : block.isClosing
                           ? 'fw-semibold mb-0 mt-3'
                           : 'text-light-muted mb-3'
@@ -346,21 +377,27 @@ const conclusionIdx = contentBlocks.findIndex(
             )}
 
             <div class="sk-sidebar-cta">
-              <span class="sk-cat-pill mb-3 d-inline-block">KONSULTASI &amp; MOCKUP GRATIS</span>
+              <span class="sk-cat-pill mb-3 d-inline-block">Konsultasi &amp; Proposal RAB</span>
               <h3 class="h5 fw-bold text-white mb-2">Butuh Penawaran Souvenir Custom?</h3>
               <p class="small text-light-muted mb-4">
-                Konsultasikan jumlah, bahan, dan estimasi harga bersama tim B2B KarsaKit. Gratis desain mockup 3D sebelum produksi.
+                Konsultasikan produk, MOQ, dan estimasi harga bersama tim KarsaKit. Gratis desain mockup 3D sebelum produksi.
               </p>
               <div class="d-grid gap-2">
+                <a
+                  href={`https://wa.me/6281252225479?text=${encodeURIComponent(`Halo admin KarsaKit, saya ingin minta penawaran souvenir custom setelah membaca artikel: ${post.title}`)}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn sk-btn-wa"
+                >
+                  <i class="bi bi-whatsapp" aria-hidden="true"></i>
+                  <span>Chat Admin WA</span>
+                </a>
                 <a href="/minta-penawaran" class="btn sk-btn-gold py-2">
-                  Minta Penawaran &amp; Mockup
+                  Isi Form Penawaran (RFQ)
                 </a>
                 <button type="button" class="btn sk-btn-outline" data-share-url>
                   Salin Tautan Artikel
                 </button>
-                <a href="/blog" class="btn btn-sm btn-outline-light rounded-pill">
-                  &larr; Kembali ke Semua Artikel
-                </a>
               </div>
             </div>
           </div>
